@@ -71,11 +71,11 @@ public class FragmentArgumentsSupport extends FragmentActivity {
          * Parse attributes during inflation from a view hierarchy into the
          * arguments we handle.
          */
-        @Override public void onInflate(Activity activity, AttributeSet attrs,
-                Bundle savedInstanceState) {
-            super.onInflate(activity, attrs, savedInstanceState);
+	    @Override public void onInflate(AttributeSet attrs,
+        	    Bundle savedInstanceState) {
+    	    super.onInflate(attrs, savedInstanceState);
 
-            TypedArray a = activity.obtainStyledAttributes(attrs,
+	    TypedArray a = getActivity().obtainStyledAttributes(attrs,
                     R.styleable.FragmentArguments);
             mLabel = a.getText(R.styleable.FragmentArguments_android_label);
             a.recycle();
